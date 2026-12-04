@@ -1,14 +1,20 @@
 use crate::tiles::Area;
 
 #[derive(Clone, Debug)]
+/// A rectangle in fractions of terminal cells, as the layout computes it.
 pub struct RectFloat {
+    /// Its left edge.
     pub x: f64,
+    /// Its top edge.
     pub y: f64,
+    /// Its width.
     pub width: f64,
+    /// Its height.
     pub height: f64,
 }
 
 impl RectFloat {
+    /// The same rectangle as `rect`.
     pub fn new(rect: &Area) -> Self {
         RectFloat {
             x: rect.x as f64,
@@ -17,6 +23,7 @@ impl RectFloat {
             width: rect.width as f64,
         }
     }
+    /// The rectangle in whole cells, its edges rounded so that neighbours still meet.
     pub fn round(&self) -> Area {
         let rounded_x = self.x.round();
         let rounded_y = self.y.round();

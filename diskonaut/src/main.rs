@@ -1,3 +1,6 @@
+//! diskonaut: a terminal disk-space navigator. Scans a folder, shows its entries as a
+//! treemap sized by what they take, and deletes what the user picks.
+
 mod app;
 mod cli;
 mod config;

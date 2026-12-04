@@ -3,17 +3,26 @@ use ::std::ffi::OsString;
 use crate::model::{FileOrFolder, Folder};
 
 #[derive(Copy, Clone, Debug, PartialEq)]
+/// Whether an entry is a file or a folder.
 pub enum FileType {
+    /// A file.
     File,
+    /// A folder.
     Folder,
 }
 
 #[derive(Debug, Clone)]
+/// An entry of a folder, sized for the treemap.
 pub struct FileMetadata {
+    /// Its name.
     pub name: OsString,
+    /// Its size in bytes.
     pub size: u128,
+    /// How many entries a folder holds; none for a file.
     pub descendants: Option<u64>,
+    /// Its share of the folder, from 0 to 1.
     pub percentage: f64, // 1.0 is 100% (0.5 is 50%, etc.)
+    /// Whether it is a file or a folder.
     pub file_type: FileType,
 }
 
@@ -27,6 +36,8 @@ fn calculate_percentage(size: u128, total_size: u128, total_files_in_parent: usi
     }
 }
 
+/// `folder`'s entries, largest first (by name when equal), without the `offset` largest; the
+/// shares are of what is left.
 pub fn files_in_folder(folder: &Folder, offset: usize) -> Vec<FileMetadata> {
     let mut files = Vec::new();
     let total_size = folder.size;

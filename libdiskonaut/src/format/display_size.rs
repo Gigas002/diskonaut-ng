@@ -1,5 +1,6 @@
 use ::std::fmt;
 
+/// A size in bytes, shown with one decimal in K, M or G (powers of 1024): `1.5M`.
 pub struct DisplaySize(pub f64);
 
 impl fmt::Display for DisplaySize {
@@ -16,6 +17,7 @@ impl fmt::Display for DisplaySize {
     }
 }
 
+/// A size in bytes, shown rounded to a whole K, M or G: `2M`.
 pub struct DisplaySizeRounded(pub f64);
 
 impl fmt::Display for DisplaySizeRounded {

@@ -14,6 +14,8 @@ where
     .collect()
 }
 
+/// `row` cut to `max_length` columns by dropping its middle (`long[...]name`); rows of fewer
+/// than 6 columns are cut at the end.
 pub fn truncate_middle(row: &str, max_length: u16) -> String {
     if max_length < 6 {
         truncate_iter_to_unicode_width(row.chars(), max_length as usize)

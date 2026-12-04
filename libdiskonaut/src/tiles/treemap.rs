@@ -4,13 +4,17 @@ const HEIGHT_WIDTH_RATIO: f64 = 2.5;
 const MINIMUM_HEIGHT: u16 = 3;
 const MINIMUM_WIDTH: u16 = 8;
 
+/// A squarified treemap: entries laid out on an area, each as big as its share.
 pub struct TreeMap {
+    /// The tiles laid out.
     pub tiles: Vec<Tile>,
+    /// Where the tiles too small to draw start, if any.
     pub unrenderable_tile_coordinates: Option<(u16, u16)>,
     empty_space: RectFloat,
     total_size: f64,
 }
 impl TreeMap {
+    /// An empty treemap of `empty_space`.
     pub fn new(empty_space: &Area) -> Self {
         let empty_space = RectFloat::new(empty_space);
         TreeMap {
@@ -20,6 +24,7 @@ impl TreeMap {
             empty_space,
         }
     }
+    /// Lays `children` out, largest first; the ones too small to draw are left out.
     pub fn populate_tiles<'a>(&'a mut self, children: Vec<&'a FileMetadata>) {
         self.squarify(children, vec![]);
         if let Some((x, y)) = self.unrenderable_tile_coordinates {

@@ -34,7 +34,14 @@ impl Default for ScanOptions {
 /// One step of a directory walk.
 #[derive(Debug)]
 pub enum ScanItem {
-    Entry { metadata: Metadata, path: PathBuf },
+    /// An entry was read.
+    Entry {
+        /// What the filesystem says of it.
+        metadata: Metadata,
+        /// Its path.
+        path: PathBuf,
+    },
+    /// An entry could not be read.
     ReadError,
 }
 

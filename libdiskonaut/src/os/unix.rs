@@ -3,6 +3,7 @@ use ::std::os::unix::fs::MetadataExt;
 
 use rustix::process::{Uid, geteuid};
 
+/// Whether the program runs as root.
 pub fn is_user_admin() -> bool {
     geteuid() == Uid::ROOT
 }

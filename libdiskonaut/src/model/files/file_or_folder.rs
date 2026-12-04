@@ -6,12 +6,16 @@ use ::std::path::{Path, PathBuf};
 use crate::os::size_on_disk_fast;
 
 #[derive(Debug, Clone)]
+/// An entry of a folder.
 pub enum FileOrFolder {
+    /// A folder, with what it holds.
     Folder(Folder),
+    /// A file.
     File(File),
 }
 
 impl FileOrFolder {
+    /// Its size in bytes: a folder's is everything under it.
     pub fn size(&self) -> u128 {
         match self {
             FileOrFolder::Folder(folder) => folder.size,
@@ -21,16 +25,24 @@ impl FileOrFolder {
 }
 
 #[derive(Debug, Clone)]
+/// A file.
 pub struct File {
+    /// Its name.
     pub name: OsString,
+    /// Its size in bytes (on disk, or apparent: see [`FileTree::new`](crate::FileTree::new)).
     pub size: u128,
 }
 
 #[derive(Debug, Clone)]
+/// A folder and everything under it.
 pub struct Folder {
+    /// Its name.
     pub name: OsString,
+    /// What it holds, by name.
     pub contents: HashMap<OsString, FileOrFolder>,
+    /// The size of everything under it, in bytes.
     pub size: u128,
+    /// How many entries are under it, at any depth.
     pub num_descendants: u64,
 }
 
@@ -45,6 +57,7 @@ impl From<OsString> for Folder {
     }
 }
 impl Folder {
+    /// An empty folder named after the last component of `path`.
     pub fn new(path: &Path) -> Self {
         let base_folder_name = path
             .iter()
@@ -58,6 +71,8 @@ impl Folder {
         }
     }
 
+    /// Adds the entry at `relative_path` (below this folder): a folder, or a file whose size is
+    /// its apparent size when `show_apparent_size`, else what it takes on disk.
     pub fn add_entry(
         &mut self,
         entry_metadata: &Metadata,
@@ -79,6 +94,8 @@ impl Folder {
         }
     }
 
+    /// Adds the folder at `path` (below this folder), creating the folders on the way; one
+    /// already there keeps what it holds.
     pub fn add_folder(&mut self, path: PathBuf) {
         let path_length = path.components().count();
         if path_length == 0 {
@@ -113,6 +130,8 @@ impl Folder {
                 .or_insert(FileOrFolder::Folder(Folder::from(name)));
         }
     }
+    /// Adds the file at `path` (below this folder) with `size` bytes, creating the folders on
+    /// the way and adding the size and the count to each.
     pub fn add_file(&mut self, path: PathBuf, size: u128) {
         let path_length = path.components().count();
         if path_length == 0 {
@@ -148,6 +167,12 @@ impl Folder {
                 .insert(name.clone(), FileOrFolder::File(File { name, size }));
         }
     }
+    /// The entry at `folder_names` below this folder; when a file comes first on the way, that
+    /// file.
+    ///
+    /// # Panics
+    ///
+    /// If `folder_names` is empty.
     pub fn path(&self, mut folder_names: Vec<OsString>) -> Option<&FileOrFolder> {
         let next_folder_name = folder_names.remove(0);
         let next_in_path = &self.contents.get(&next_folder_name)?;
@@ -159,6 +184,12 @@ impl Folder {
             Some(next_in_path)
         }
     }
+    /// Removes the entry at `folder_names` below this folder, taking its size and count off
+    /// every folder on the way.
+    ///
+    /// # Panics
+    ///
+    /// If there is no such entry.
     pub fn delete_path(&mut self, folder_names: &[OsString]) {
         // TODO: there are some needless allocations here, this is not terrible since
         // the deletion itself takes an order of magnitude longer, but it can be nice
