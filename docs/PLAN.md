@@ -64,7 +64,7 @@ Unchanged: [README.md](../README.md).
 - [x] 1.2 Workspace lints for every crate; libdiskonaut's public API documented.
 - [x] 1.3 libdiskonaut: the `Clock` and `Disk` ports.
 - [x] 1.4 `diskonaut-tui-ui`: tokens, atoms, molecules, each tested on its own.
-- [ ] 1.5 The loop with its ports in `ui/`, `screens/explorer` as state + view model +
+- [x] 1.5 The loop with its ports in `ui/`, `screens/explorer` as state + view model +
       view, `widgets/`, the fakes; `messages/`, `state/`, `input/` and the old `ui/` removed.
       Done when the frames are identical.
 - [ ] 1.6 The template's scripts and the `crates` gate in CI; AGENTS.md's commands; §0's
@@ -80,3 +80,8 @@ Unchanged: [README.md](../README.md).
   message); the frames are identical. The grid and the dialogs are used from step 1.5.
   A dialog no longer panics below 50 columns (it takes half the width there too); the
   too-small screen kept that from happening.
+- 1.5: the 2804 frames of 296 scripted sessions (4 sizes, both size modes, scanning,
+  every key, every dialog, deleting, resizing) are identical, the one before a red path
+  or a flash aside (it was replaced by the effect at the same moment). Run in a
+  pseudo-terminal on a scratch folder, deleting shows "Deleting" and removes the file,
+  Esc at the top turns the path red and back, and `q` `y` exits 0.

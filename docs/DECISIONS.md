@@ -61,3 +61,34 @@ weekly pull request, and every GitHub Actions update into another. **Why**: one 
 request a week to review, and the lockfile moves as a whole. **Alternatives**: majors in
 pull requests of their own (more pull requests). **Cost**: a major that breaks the build
 holds the whole group until it's fixed in that pull request.
+
+## 2026-12-05 The migration (docs/PLAN.md milestone 1)
+
+### One loop, with deadlines instead of timer threads
+
+**Decision**: the explorer runs in one loop over an inbox (scanned entries, the end of the
+scan, terminal events), a `Clock` and a `Disk`. The scanning animation steps every 100 ms
+while scanning, as the loading thread did; the red path and the flash of the space freed
+are deadlines the loop wakes up for, instead of a thread that sent "on", slept 250 ms and
+sent "off". The screen marks itself dirty where the old code drew, so it draws exactly as
+often as before. **Why**: the loop is tested with a scripted inbox and a manual clock,
+without threads, a terminal or waiting; the old timer thread could not be. **Alternatives**:
+the template's 30-frames-a-second loop (idle redraws), a separate key-source port beside
+the scanner's channel (two waits to merge). **Cost**: pressing the parent key at the top
+again while the path is red keeps it red until 250 ms after the last press; the thread
+queued an "off" and an "on" per press, so the path flickered.
+
+### Deleting is a request the loop carries out
+
+**Decision**: confirming a deletion marks the screen "deleting" and leaves the entry for
+the loop, which draws the "Deleting" dialog, removes the entry through the `Disk` port and
+hands the result back to the screen. **Why**: screens never do IO (ARCHITECTURE.md §4.1),
+and the dialog is still on screen while a large folder is removed.
+
+### Widgets: the view model holds the title's and bottom lines' props
+
+**Decision**: the title and the bottom lines keep their builder widgets (`TitleLine`,
+`BottomLine`), fed from `TitleVm` and `BottomVm`, which are their props; a tile's box and
+the dialogs are functions from domain values to the design system's `Cell` and `Dialog`.
+**Why**: their layout code (the collapsing title, the bottom line's fitting) moved as it
+was, so the frames stay identical; the view model still decides every flag per mode.

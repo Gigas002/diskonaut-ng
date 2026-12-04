@@ -7,8 +7,8 @@ table and the diagram below. The layers and why they exist are in
 [ARCHITECTURE.md](ARCHITECTURE.md) §1 and §14; what the code doesn't follow yet is in its
 §0, "Migration pending".
 
-The crates sit at the repository root, each in the folder of its name (planned ones
-included), not in `crates/`.
+The crates sit at the repository root, each in the folder of its name, not in
+`crates/`.
 
 ## The graph
 
@@ -20,7 +20,7 @@ flowchart TD
         diskonaut[diskonaut]
     end
     subgraph l1 [Design system: no domain logic]
-        diskonaut_tui_ui[diskonaut-tui-ui: planned]
+        diskonaut_tui_ui[diskonaut-tui-ui]
     end
     subgraph l2 [Domain and use cases]
         libdiskonaut[libdiskonaut]
@@ -58,8 +58,8 @@ flowchart TD
 | Crate | Layer | Owns | Never |
 | ----- | ----- | ---- | ----- |
 | `libdiskonaut` | Domain and use cases | The disk-usage model, scanning, the treemap layout (tiles), formatting; headless | the terminal |
-| `diskonaut-tui-ui` (planned) | Design system | The terminal's look: `tokens/` (the theme), `atoms/`, `molecules/`, from plain values | domain types; it never depends on a workspace crate |
-| `diskonaut` | Frontend | The binary: cli, config, the loop, input, screens (state, view model, view) and widgets (today `ui/`, `state/`, `messages/`) | scanning, the layout maths |
+| `diskonaut-tui-ui` | Design system | The terminal's look: `tokens/` (the theme), `atoms/`, `molecules/`, from plain values | domain types; it never depends on a workspace crate |
+| `diskonaut` | Frontend | The binary: cli, config, the loop, input, screens (state, view model, view) and widgets | scanning, the layout maths |
 
 **Headless first**: everything diskonaut-ng does runs without a UI, so every frontend and the
 tests share it and behave the same; a frontend only reads input and draws.

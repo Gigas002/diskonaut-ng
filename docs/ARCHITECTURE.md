@@ -11,8 +11,8 @@ onto this repository, and what doesn't follow them yet.
 | Crate | Layer | Status | Owns |
 | ----- | ----- | ------ | ---- |
 | `libdiskonaut` | Domain and use cases | exists | The disk-usage model, scanning, the treemap layout (tiles), formatting; headless |
-| `diskonaut-tui-ui` | Design system | planned | The terminal's look: `tokens/` (the theme), `atoms/`, `molecules/`, from plain values |
-| `diskonaut` | Frontend | exists | The binary: cli, config, the loop, input, screens (state, view model, view) and widgets (today `ui/`, `state/`, `messages/`) |
+| `diskonaut-tui-ui` | Design system | exists | The terminal's look: `tokens/` (the theme), `atoms/`, `molecules/`, from plain values |
+| `diskonaut` | Frontend | exists | The binary: cli, config, the loop, input, screens (state, view model, view) and widgets |
 
 What each may depend on, and who owns what: [CRATES.md](CRATES.md). The crates sit at the
 repository root, not in `crates/` (§2).
@@ -23,8 +23,8 @@ The code predates these rules; the refactor that brings it here comes next (the 
 2026-12-05). Until it lands, this is what differs. Nothing here excuses new code from a rule:
 new code follows the rules, and a change that touches an item below moves it toward them.
 
-- **New crates** to create: `diskonaut-tui-ui`.
-- **Manifests against [CRATES.md](CRATES.md)**: none break it (2026-12-05), apart from the planned crates.
+- **New crates** to create: none; `diskonaut-tui-ui` exists.
+- **Manifests against [CRATES.md](CRATES.md)**: none break it (2026-12-05).
 - **UI** (§4.1): the look moves into the design system crate (tokens, atoms, molecules); each screen splits into state (`mod.rs`), `view_model/` and `view/`; widgets become `Props` + `props(...)` + `render`; the loop takes its clock and key source as ports; UI tests by layer (§7.8).
 - **Tooling** from the template: `scripts/gates.sh` (with the `crates` gate, `scripts/check_crates.py`), `stress.sh`, `coverage.sh` and `measure.py`. Until then, the commands in AGENTS.md.
 - **Tests**: hand-written fakes at ports (§7.7) wherever a test needs time, input, a terminal or a service.

@@ -3,7 +3,7 @@ use ::std::path::PathBuf;
 
 use crate::tiles::FileType;
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 /// An entry the user chose to delete.
 pub struct FileToDelete {
     /// The scanned folder's path.

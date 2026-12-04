@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Dependency bumps: `dua-core` 5 → 7.
+- Pressing the parent key at the top of the scan repeatedly keeps the path red until 250 ms after the last press, instead of flickering once per press.
 - Unknown keys in the config file (`apparent_size` for `apparent-size`, a misspelled action) are an error instead of being ignored silently.
 
 ### Fixed
