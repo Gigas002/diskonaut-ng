@@ -67,7 +67,7 @@ Unchanged: [README.md](../README.md).
 - [x] 1.5 The loop with its ports in `ui/`, `screens/explorer` as state + view model +
       view, `widgets/`, the fakes; `messages/`, `state/`, `input/` and the old `ui/` removed.
       Done when the frames are identical.
-- [ ] 1.6 The template's scripts and the `crates` gate in CI; AGENTS.md's commands; §0's
+- [x] 1.6 The template's scripts and the `crates` gate in CI; AGENTS.md's commands; §0's
       Migration pending emptied.
 
 ## Progress
@@ -85,3 +85,8 @@ Unchanged: [README.md](../README.md).
   or a flash aside (it was replaced by the effect at the same moment). Run in a
   pseudo-terminal on a scratch folder, deleting shows "Deleting" and removes the file,
   Esc at the top turns the path red and back, and `q` `y` exits 0.
+- 1.6: `scripts/gates.sh` passes with the `crates` gate; `stress.sh 20`: 20 x 3 test binaries, no
+  failures.
+  Release builds are stripped (`[profile.release]`); `deploy.yml` already stripped its
+  binary. Only `libdiskonaut` is published to crates.io, as before, so the publish order
+  is unchanged.

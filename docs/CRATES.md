@@ -4,8 +4,7 @@ Every crate of diskonaut-ng, what it may depend on and what it owns. **This stru
 rule**: a change to it needs a reason, the user's agreement, and lands here first. The
 template's `scripts/check_crates.py` (the `crates` gate) checks every manifest against the
 table and the diagram below. The layers and why they exist are in
-[ARCHITECTURE.md](ARCHITECTURE.md) §1 and §14; what the code doesn't follow yet is in its
-§0, "Migration pending".
+[ARCHITECTURE.md](ARCHITECTURE.md) §1 and §14; how they map onto this repository, its §0.
 
 The crates sit at the repository root, each in the folder of its name, not in
 `crates/`.
@@ -57,7 +56,7 @@ flowchart TD
 
 | Crate | Layer | Owns | Never |
 | ----- | ----- | ---- | ----- |
-| `libdiskonaut` | Domain and use cases | The disk-usage model, scanning, the treemap layout (tiles), formatting; headless | the terminal |
+| `libdiskonaut` | Domain and use cases | The disk-usage model, scanning, the treemap layout (tiles), formatting, the `Clock` and `Disk` ports; headless | the terminal |
 | `diskonaut-tui-ui` | Design system | The terminal's look: `tokens/` (the theme), `atoms/`, `molecules/`, from plain values | domain types; it never depends on a workspace crate |
 | `diskonaut` | Frontend | The binary: cli, config, the loop, input, screens (state, view model, view) and widgets | scanning, the layout maths |
 
