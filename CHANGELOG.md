@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Dependency bumps: `dua-core` 5 → 6.
+- Dependency bumps: `dua-core` 5 → 7.
 - Unknown keys in the config file (`apparent_size` for `apparent-size`, a misspelled action) are an error instead of being ignored silently.
 
 ### Fixed
