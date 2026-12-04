@@ -1,9 +1,10 @@
 use ::ratatui::backend::Backend;
-use ::std::fs::{self, Metadata};
+use ::std::fs::Metadata;
 use ::std::mem::ManuallyDrop;
 use ::std::path::PathBuf;
 use ::std::sync::mpsc::{Receiver, SyncSender};
 
+use libdiskonaut::disk::{Disk, RealDisk};
 use libdiskonaut::tiles::Board;
 use libdiskonaut::{FileOrFolder, FileToDelete, FileTree, Folder};
 
@@ -234,29 +235,12 @@ where
         self.render();
         self.ui_effects.deletion_in_progress = false;
 
-        let full_path = file_to_delete.full_path();
-        // The entry itself, not what a symlink points to: a link is removed
-        // as a file, and one whose target is gone can still be deleted.
-        match fs::symlink_metadata(&full_path) {
-            Ok(metadata) => {
-                let file_type = metadata.file_type();
-                let file_removed = if file_type.is_dir() {
-                    fs::remove_dir_all(&full_path)
-                } else {
-                    fs::remove_file(&full_path)
-                };
-                match file_removed {
-                    Ok(_) => {
-                        self.remove_file_from_ui(file_to_delete);
-                        self.ui_mode = UiMode::Normal;
-                        self.render_and_update_board();
-                        let _ = self.event_sender.try_send(Event::FileDeleted);
-                    }
-                    Err(msg) => {
-                        self.ui_mode = UiMode::ErrorMessage(format!("{}", msg));
-                        self.render();
-                    }
-                };
+        match RealDisk.remove(&file_to_delete.full_path()) {
+            Ok(()) => {
+                self.remove_file_from_ui(file_to_delete);
+                self.ui_mode = UiMode::Normal;
+                self.render_and_update_board();
+                let _ = self.event_sender.try_send(Event::FileDeleted);
             }
             Err(msg) => {
                 self.ui_mode = UiMode::ErrorMessage(format!("{}", msg));
@@ -264,6 +248,7 @@ where
             }
         }
     }
+
     pub fn increment_failed_to_read(&mut self) {
         self.file_tree.failed_to_read += 1;
     }

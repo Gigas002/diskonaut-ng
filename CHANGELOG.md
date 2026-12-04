@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- libdiskonaut: `clock` (`Clock`, `SystemClock`, `ManualClock`) and `disk` (`Disk`, `RealDisk`), the ports a frontend is tested through.
 - `-x` / `--one-file-system` (and `[base] one-file-system`) stays on the scanned folder's filesystem, like `du -x`: `diskonaut -x /` no longer walks `/proc` (where `-a` counted `/proc/kcore` as 128T), `/sys`, other disks or network mounts. In libdiskonaut, `ScanOptions` has a matching `one_file_system` field.
 
 ### Changed

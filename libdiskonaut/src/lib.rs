@@ -1,5 +1,9 @@
-//! Core disk usage model, treemap layout, directory scanning, and helpers (no TUI).
+//! Core disk usage model, treemap layout, directory scanning, and helpers (no TUI); and the
+//! ports a frontend drives, [`clock::Clock`] and [`disk::Disk`], each with a fake or a real
+//! one.
 
+pub mod clock;
+pub mod disk;
 /// Errors.
 pub mod error;
 /// Sizes and text for display.
