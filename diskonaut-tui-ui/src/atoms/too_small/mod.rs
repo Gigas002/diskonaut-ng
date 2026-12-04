@@ -1,11 +1,21 @@
+//! The message shown instead of everything when the terminal is too small: the longest
+//! of a few that fits, centred.
+
 use ::ratatui::buffer::Buffer;
 use ::ratatui::layout::Rect;
-use ::ratatui::style::{Modifier, Style};
 use ::ratatui::widgets::Widget;
 
+use crate::tokens::theme;
+
+#[cfg(test)]
+mod tests;
+
+/// The too-small message.
+#[derive(Debug, Default)]
 pub struct TermTooSmall {}
 
 impl TermTooSmall {
+    /// The message.
     pub fn new() -> Self {
         Self {}
     }
@@ -26,7 +36,7 @@ impl Widget for TermTooSmall {
                     ((area.x + area.width) / 2) - ((line.chars().count() / 2) as u16),
                     area.y + area.height / 2,
                     line,
-                    Style::default().add_modifier(Modifier::BOLD),
+                    theme::bold(),
                 );
                 break;
             }

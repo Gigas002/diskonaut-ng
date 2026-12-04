@@ -12,7 +12,8 @@ use crate::state::UiEffects;
 use crate::ui::grid::RectangleGrid;
 use crate::ui::modals::{ConfirmBox, ErrorBox, MessageBox, WarningBox};
 use crate::ui::title::TitleLine;
-use crate::ui::{BottomLine, KeyHints, TermTooSmall};
+use crate::ui::{BottomLine, KeyHints};
+use diskonaut_tui_ui::atoms::too_small::TermTooSmall;
 
 pub struct FolderInfo<'a> {
     pub path: &'a PathBuf,

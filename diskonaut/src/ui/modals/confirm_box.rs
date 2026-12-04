@@ -4,9 +4,9 @@ use ::ratatui::style::{Color, Modifier, Style};
 use ::ratatui::widgets::Widget;
 
 use crate::ui::KeyHints;
-use crate::ui::text::centered_x;
+use diskonaut_tui_ui::atoms::text::centered_x;
 
-use crate::ui::grid::draw_filled_rect;
+use diskonaut_tui_ui::atoms::lines::draw_filled_rect;
 use libdiskonaut::format::truncate_middle;
 
 fn render_confirm_prompt(buf: &mut Buffer, confirm_rect: &Rect, hints: &KeyHints) {

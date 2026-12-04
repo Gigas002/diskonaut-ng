@@ -6,7 +6,7 @@ use ::std::cmp::max;
 
 use libdiskonaut::format::truncate_middle;
 
-use crate::ui::text::width;
+use diskonaut_tui_ui::atoms::text::width;
 
 fn get_index_or_last(vec: &[CellSizeOpt], index: usize) -> &CellSizeOpt {
     match vec.get(index) {

@@ -4,6 +4,9 @@
 use ::ratatui::layout::Rect;
 use ::unicode_width::UnicodeWidthStr;
 
+#[cfg(test)]
+mod tests;
+
 /// Columns `text` takes on screen.
 pub fn width(text: &str) -> u16 {
     u16::try_from(text.width()).unwrap_or(u16::MAX)

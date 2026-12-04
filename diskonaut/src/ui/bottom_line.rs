@@ -7,7 +7,7 @@ use ::std::path::{Path, PathBuf};
 use libdiskonaut::format::{DisplaySize, truncate_middle};
 
 use crate::ui::KeyHints;
-use crate::ui::text::width;
+use diskonaut_tui_ui::atoms::text::width;
 use libdiskonaut::tiles::{FileType, Tile};
 
 fn render_currently_selected(buf: &mut Buffer, currently_selected: &Tile, max_len: u16, y: u16) {

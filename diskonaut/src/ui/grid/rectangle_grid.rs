@@ -3,7 +3,8 @@ use ::ratatui::layout::Rect;
 use ::ratatui::style::{Color, Style};
 use ::ratatui::widgets::Widget;
 
-use crate::ui::grid::{draw_rect_on_grid, draw_tile_text_on_grid};
+use crate::ui::grid::draw_tile_text_on_grid;
+use diskonaut_tui_ui::atoms::lines::draw_rect as draw_rect_on_grid;
 use libdiskonaut::tiles::Tile;
 
 fn draw_small_files_rect_on_grid(buf: &mut Buffer, rect: Rect) {

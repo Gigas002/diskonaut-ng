@@ -1,9 +1,7 @@
 use ::ratatui::buffer::Buffer;
-use ::ratatui::layout::Rect;
 use ::ratatui::style::{Color, Modifier, Style};
 use ::unicode_width::UnicodeWidthStr;
 
-use crate::ui::grid::{boundaries, draw_next_symbol};
 use libdiskonaut::format::{DisplaySize, DisplaySizeRounded, truncate_middle};
 use libdiskonaut::tiles::{FileType, Tile};
 
@@ -91,81 +89,6 @@ pub fn tile_style(tile: &Tile, selected: bool) -> (Option<Style>, Style, Style) 
         ),
     };
     (background_style, first_line_style, second_line_style)
-}
-
-pub fn draw_rect_on_grid(buf: &mut Buffer, coords: (u16, u16), dimensions: (u16, u16)) {
-    let (coords_x, coords_y) = coords;
-    let (width, height) = dimensions;
-    if width < 1 || height < 1 {
-        return;
-    }
-
-    // top, bottom and corners
-    for x in coords_x..(coords_x + width + 1) {
-        if x == coords_x {
-            draw_next_symbol(buf, x, coords_y, boundaries::TOP_LEFT);
-            draw_next_symbol(buf, x, coords_y + height, boundaries::BOTTOM_LEFT);
-        } else if x == coords_x + width {
-            draw_next_symbol(buf, x, coords_y, boundaries::TOP_RIGHT);
-            draw_next_symbol(buf, x, coords_y + height, boundaries::BOTTOM_RIGHT);
-        } else {
-            draw_next_symbol(buf, x, coords_y, boundaries::HORIZONTAL);
-            draw_next_symbol(buf, x, coords_y + height, boundaries::HORIZONTAL);
-        }
-    }
-
-    // left and right
-    for y in (coords_y + 1)..(coords_y + height) {
-        draw_next_symbol(buf, coords_x, y, boundaries::VERTICAL);
-        draw_next_symbol(buf, coords_x + width, y, boundaries::VERTICAL);
-    }
-}
-
-pub fn draw_filled_rect(buf: &mut Buffer, fill_style: Style, rect: &Rect) {
-    // fill
-    for x in rect.x + 1..(rect.x + rect.width) {
-        for y in rect.y + 1..(rect.y + rect.height) {
-            let cell = &mut buf[(x, y)];
-            cell.set_symbol(" ");
-            cell.set_style(fill_style);
-        }
-    }
-
-    // top and bottom
-    for x in rect.x..(rect.x + rect.width + 1) {
-        if x == rect.x {
-            buf[(x, rect.y)]
-                .set_symbol(boundaries::TOP_LEFT)
-                .set_style(fill_style);
-            buf[(x, rect.y + rect.height)]
-                .set_symbol(boundaries::BOTTOM_LEFT)
-                .set_style(fill_style);
-        } else if x == rect.x + rect.width {
-            buf[(x, rect.y)]
-                .set_symbol(boundaries::TOP_RIGHT)
-                .set_style(fill_style);
-            buf[(x, rect.y + rect.height)]
-                .set_symbol(boundaries::BOTTOM_RIGHT)
-                .set_style(fill_style);
-        } else {
-            buf[(x, rect.y)]
-                .set_symbol(boundaries::HORIZONTAL)
-                .set_style(fill_style);
-            buf[(x, rect.y + rect.height)]
-                .set_symbol(boundaries::HORIZONTAL)
-                .set_style(fill_style);
-        }
-    }
-
-    // left and right
-    for y in (rect.y + 1)..(rect.y + rect.height) {
-        buf[(rect.x, y)]
-            .set_symbol(boundaries::VERTICAL)
-            .set_style(fill_style);
-        buf[(rect.x + rect.width, y)]
-            .set_symbol(boundaries::VERTICAL)
-            .set_style(fill_style);
-    }
 }
 
 pub fn draw_tile_text_on_grid(buf: &mut Buffer, tile: &Tile, selected: bool) {

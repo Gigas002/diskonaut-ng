@@ -1,5 +1,5 @@
 [workspace]
-members = ["libdiskonaut", "diskonaut"]
+members = ["libdiskonaut", "diskonaut-tui-ui", "diskonaut"]
 resolver = "3"
 
 [workspace.package]
@@ -12,6 +12,7 @@ version = "0.14.0"
 [workspace.dependencies]
 clap = { version = "4", features = ["derive"] }
 dua-core = "7"
+diskonaut-tui-ui = { path = "diskonaut-tui-ui" }
 libdiskonaut = { path = "libdiskonaut" }
 rustix = { version = "1", default-features = false, features = ["process"] }
 serde = { version = "1", features = ["derive"] }

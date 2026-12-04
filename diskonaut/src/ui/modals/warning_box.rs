@@ -3,8 +3,8 @@ use ratatui::layout::Rect;
 use ratatui::style::{Color, Modifier, Style};
 use ratatui::widgets::Widget;
 
-use crate::ui::grid::draw_filled_rect;
-use crate::ui::text::centered_x;
+use diskonaut_tui_ui::atoms::lines::draw_filled_rect;
+use diskonaut_tui_ui::atoms::text::centered_x;
 use libdiskonaut::format::truncate_end;
 
 pub struct WarningBox {}
