@@ -5,10 +5,15 @@ use ::std::path::{Path, PathBuf};
 
 use crate::model::{FileOrFolder, FileToDelete, Folder};
 
+/// The scanned folder and where the user is in it.
 pub struct FileTree {
+    /// The folders entered from the scanned one, outermost first.
     pub current_folder_names: Vec<OsString>,
+    /// Bytes deleted so far.
     pub space_freed: u128,
+    /// Entries that could not be read.
     pub failed_to_read: u64,
+    /// The scanned folder's path.
     pub path_in_filesystem: PathBuf,
     base_folder: Folder,
     show_apparent_size: bool,
@@ -17,6 +22,8 @@ pub struct FileTree {
 }
 
 impl FileTree {
+    /// A tree of `base_folder`, scanned at `path_in_filesystem`, counting files by their
+    /// apparent size when `show_apparent_size`, else by what they take on disk.
     pub fn new(base_folder: Folder, path_in_filesystem: PathBuf, show_apparent_size: bool) -> Self {
         FileTree {
             base_folder,
@@ -28,12 +35,15 @@ impl FileTree {
             seen_hard_links: HashSet::new(),
         }
     }
+    /// The size of everything scanned, in bytes.
     pub fn get_total_size(&self) -> u128 {
         self.base_folder.size
     }
+    /// How many entries were scanned.
     pub fn get_total_descendants(&self) -> u64 {
         self.base_folder.num_descendants
     }
+    /// The folder the user is in.
     pub fn get_current_folder(&self) -> &Folder {
         if self.current_folder_names.is_empty() {
             &self.base_folder
@@ -47,9 +57,11 @@ impl FileTree {
             unreachable!("couldn't find current folder size")
         }
     }
+    /// The size of the folder the user is in, in bytes.
     pub fn get_current_folder_size(&self) -> u128 {
         self.get_current_folder().size
     }
+    /// The path of the folder the user is in.
     pub fn get_current_path(&self) -> PathBuf {
         let mut full_path = PathBuf::from(&self.path_in_filesystem);
         for folder in &self.current_folder_names {
@@ -57,21 +69,27 @@ impl FileTree {
         }
         full_path
     }
+    /// The entry named `item_name` in the folder the user is in.
     pub fn item_in_current_folder(&self, item_name: &OsStr) -> Option<&FileOrFolder> {
         let current_folder = &self.get_current_folder();
         current_folder.path(vec![item_name.to_os_string()])
     }
+    /// Goes into `folder_name`, in the folder the user is in.
     pub fn enter_folder(&mut self, folder_name: &OsStr) {
         self.current_folder_names.push(folder_name.to_os_string());
     }
+    /// Goes up one folder; false when already at the scanned folder.
     pub fn leave_folder(&mut self) -> bool {
         // true => succeeded, false => at base folder
         self.current_folder_names.pop().is_some()
     }
+    /// Removes `file_to_delete` from the tree (not from the disk).
     pub fn delete_file(&mut self, file_to_delete: &FileToDelete) {
         let path_to_delete = &file_to_delete.path_to_file;
         self.base_folder.delete_path(path_to_delete);
     }
+    /// Adds a scanned entry at `entry_full_path`. A file with several hard links is counted
+    /// once, by the first link seen; like `du`.
     pub fn add_entry(&mut self, entry_metadata: &Metadata, entry_full_path: &Path) {
         let base_path_length = self.path_in_filesystem.components().count();
         let mut relative_path = PathBuf::new();

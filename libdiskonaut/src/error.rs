@@ -4,5 +4,6 @@ use thiserror::Error;
 #[derive(Debug, Error)]
 pub enum DiskonautError {
     #[error(transparent)]
+    /// Reading the filesystem failed.
     Io(#[from] std::io::Error),
 }

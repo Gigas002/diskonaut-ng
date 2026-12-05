@@ -1,10 +1,19 @@
-//! Core disk usage model, treemap layout, directory scanning, and helpers (no TUI).
+//! Core disk usage model, treemap layout, directory scanning, and helpers (no TUI); and the
+//! ports a frontend drives, [`clock::Clock`] and [`disk::Disk`], each with a fake or a real
+//! one.
 
+pub mod clock;
+pub mod disk;
+/// Errors.
 pub mod error;
+/// Sizes and text for display.
 pub mod format;
+/// The folder tree and its sizes.
 pub mod model;
+/// Operating-system queries.
 pub mod os;
 pub mod scan;
+/// The treemap: tiles laid out by size, and the board that selects among them.
 pub mod tiles;
 
 pub use error::DiskonautError;
