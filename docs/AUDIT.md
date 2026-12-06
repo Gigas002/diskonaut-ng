@@ -123,3 +123,18 @@ du -sB1 /usr/lib/git-core
 To compare a total by hand, scan a folder with `libdiskonaut::scan_into_tree`
 and print `get_total_size()`. Use `ScanOptions { show_apparent_size: true, .. }`
 to compare with `du -sb`.
+
+## 9. Audit pass after the architecture refactor (2026-12-07)
+
+Covers what the refactor wrote or moved (diskonaut-tui-ui, the explorer screen, the loop over
+its ports, `dua-core` 7) and what it noted for the audit. Gates green at the three feature
+levels (108 tests each); `scripts/stress.sh 20`: 20 × 3 binaries, 0 failures; coverage
+85.82 % of lines. The `expect`s left in the file tree are on its own consistency (a path
+inserted is found again), not on input; the sort's NaN case is §2's.
+
+| Finding | Severity | Status |
+| ------- | -------- | ------ |
+| CI's deny workflow checked licenses only; the gates check everything. | low | Fixed (96ff887) |
+| PLAN.md's 1.6 progress note ran past the line width. | — | Fixed (8f1bf7a, 8153490) |
+
+Nothing else was found.
