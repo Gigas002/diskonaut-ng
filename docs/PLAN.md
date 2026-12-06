@@ -85,8 +85,7 @@ Unchanged: [README.md](../README.md).
   or a flash aside (it was replaced by the effect at the same moment). Run in a
   pseudo-terminal on a scratch folder, deleting shows "Deleting" and removes the file,
   Esc at the top turns the path red and back, and `q` `y` exits 0.
-- 1.6: `scripts/gates.sh` passes with the `crates` gate; `stress.sh 20`: 20 x 3 test binaries, no
-  failures.
-  Release builds are stripped (`[profile.release]`); `deploy.yml` already stripped its
+- 1.6: `scripts/gates.sh` passes with the `crates` gate; `stress.sh 20`: 20 x 3 test
+  binaries, no failures. Release builds are stripped (`[profile.release]`); `deploy.yml` already stripped its
   binary. Only `libdiskonaut` is published to crates.io, as before, so the publish order
   is unchanged.
