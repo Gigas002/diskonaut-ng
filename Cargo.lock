@@ -316,7 +316,7 @@ dependencies = [
 
 [[package]]
 name = "diskonaut"
-version = "0.14.0"
+version = "0.14.1"
 dependencies = [
  "clap",
  "diskonaut-tui-ui",
@@ -331,7 +331,7 @@ dependencies = [
 
 [[package]]
 name = "diskonaut-tui-ui"
-version = "0.14.0"
+version = "0.14.1"
 dependencies = [
  "ratatui",
  "unicode-width",
@@ -497,7 +497,7 @@ checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
 
 [[package]]
 name = "libdiskonaut"
-version = "0.14.0"
+version = "0.14.1"
 dependencies = [
  "dua-core",
  "rustix",
