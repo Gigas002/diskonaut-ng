@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The crates moved into `crates/`, each in the folder of its name.
+- **Breaking**: `libdiskonaut` is now `diskonaut-core` (Rust path
+  `diskonaut_core`); depend on `diskonaut-core` instead.
+- Tags no longer publish to crates.io for now: a release is on GitHub only.
+
 ## [0.14.0] - 2026-12-08
 
 ### Added
