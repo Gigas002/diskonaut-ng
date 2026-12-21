@@ -47,7 +47,7 @@ Unchanged: [README.md](../README.md).
 | diskonaut | `widgets/` | The title, the bottom line, a tile's text, the dialogs, the key hints |
 | diskonaut | `app/` | The terminal's setup and restore, the scanner and key threads, the loop run |
 
-**Crate rules**: [CRATES.md](CRATES.md) as agreed; no change.
+**Crate rules**: [CRATES.md](../crates/README.md) as agreed; no change.
 
 ## Risks and unknowns
 
