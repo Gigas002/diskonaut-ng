@@ -6,7 +6,7 @@ them, sizes and text for display, and the ports a frontend drives. The binary
 (`diskonaut`) draws the board and turns keys into moves.
 
 May depend on: no workspace crate, and none of the restricted libraries
-([docs/CRATES.md](../docs/CRATES.md)).
+([docs/CRATES.md](../../docs/CRATES.md)).
 
 | Module | What |
 | ------ | ---- |

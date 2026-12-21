@@ -126,7 +126,7 @@ fn unknown_keys_are_rejected() {
 /// The example config documents every key and stays loadable.
 #[test]
 fn the_example_config_loads() {
-    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../example/config.toml");
+    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../example/config.toml");
     let cfg = DiskonautConfig::load(Some(&path)).unwrap();
     assert_eq!(cfg.keybinds().unwrap(), Keybinds::default());
 }

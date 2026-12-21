@@ -5,7 +5,7 @@ draws the scan as a treemap and deletes what the user picks. Scanning, the tree 
 treemap's layout are `libdiskonaut`'s; the look is `diskonaut-tui-ui`'s.
 
 May depend on: `libdiskonaut`, `diskonaut-tui-ui`; restricted libraries: `clap`,
-`ratatui`, `toml` ([docs/CRATES.md](../docs/CRATES.md)).
+`ratatui`, `toml` ([docs/CRATES.md](../../docs/CRATES.md)).
 
 | Module | What |
 | ------ | ---- |

@@ -6,7 +6,7 @@ disk logic**: it depends on no workspace crate, and every piece takes plain valu
 builds its widgets and its screen from it.
 
 May depend on: no workspace crate; restricted libraries: `ratatui`
-([docs/CRATES.md](../docs/CRATES.md)).
+([docs/CRATES.md](../../docs/CRATES.md)).
 
 Three levels, each built only from those below it (docs/ARCHITECTURE.md §4.1):
 
