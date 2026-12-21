@@ -21,10 +21,10 @@ flowchart TD
         diskonaut_tui_ui[diskonaut-tui-ui]
     end
     subgraph l2 [Domain and use cases]
-        libdiskonaut[libdiskonaut]
+        diskonaut_core[diskonaut-core]
     end
 
-    diskonaut --> libdiskonaut
+    diskonaut --> diskonaut_core
     diskonaut --> diskonaut_tui_ui
 ```
 
@@ -33,9 +33,9 @@ flowchart TD
 <!-- crates:begin -->
 | Crate | Depends on | Tests also use | Restricted dependencies |
 | ----- | ---------- | -------------- | ----------------------- |
-| `libdiskonaut` |  |  |  |
+| `diskonaut-core` |  |  |  |
 | `diskonaut-tui-ui` |  |  | `ratatui` |
-| `diskonaut` | `diskonaut-tui-ui`, `libdiskonaut` |  | `clap`, `ratatui`, `toml` |
+| `diskonaut` | `diskonaut-tui-ui`, `diskonaut-core` |  | `clap`, `ratatui`, `toml` |
 <!-- crates:end -->
 
 - **Depends on**: the workspace crates a crate may use; **Tests also use**: the workspace
@@ -55,7 +55,7 @@ flowchart TD
 
 | Crate | Layer | Owns | Never |
 | ----- | ----- | ---- | ----- |
-| `libdiskonaut` | Domain and use cases | The disk-usage model, scanning, the treemap layout (tiles), formatting, the `Clock` and `Disk` ports; headless | the terminal |
+| `diskonaut-core` | Domain and use cases | The disk-usage model, scanning, the treemap layout (tiles), formatting, the `Clock` and `Disk` ports; headless | the terminal |
 | `diskonaut-tui-ui` | Design system | The terminal's look: `tokens/` (the theme), `atoms/`, `molecules/`, from plain values | domain types; it never depends on a workspace crate |
 | `diskonaut` | Frontend | The binary: cli, config, the loop, input, screens (state, view model, view) and widgets | scanning, the layout maths |
 

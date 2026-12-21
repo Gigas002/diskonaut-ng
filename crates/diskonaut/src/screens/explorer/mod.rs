@@ -31,8 +31,8 @@ use std::mem::ManuallyDrop;
 use std::path::PathBuf;
 use std::time::Duration;
 
-use libdiskonaut::tiles::{Area, Board};
-use libdiskonaut::{FileOrFolder, FileToDelete, FileTree, Folder};
+use diskonaut_core::tiles::{Area, Board};
+use diskonaut_core::{FileOrFolder, FileToDelete, FileTree, Folder};
 use ratatui::layout::{Constraint, Direction, Layout, Rect};
 
 use crate::ui::input::Actions;

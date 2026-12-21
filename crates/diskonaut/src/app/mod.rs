@@ -9,10 +9,10 @@ use std::sync::mpsc::{self, SyncSender};
 use std::thread::{self, park_timeout};
 use std::time::Duration;
 
-use libdiskonaut::clock::SystemClock;
-use libdiskonaut::disk::RealDisk;
-use libdiskonaut::os::is_user_admin;
-use libdiskonaut::{ScanItem, ScanOptions, scan_folder};
+use diskonaut_core::clock::SystemClock;
+use diskonaut_core::disk::RealDisk;
+use diskonaut_core::os::is_user_admin;
+use diskonaut_core::{ScanItem, ScanOptions, scan_folder};
 use ratatui::Terminal;
 use ratatui::backend::CrosstermBackend;
 use ratatui::crossterm::event::read;

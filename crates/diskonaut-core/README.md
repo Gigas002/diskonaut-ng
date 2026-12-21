@@ -1,4 +1,4 @@
-# libdiskonaut
+# diskonaut-core
 
 diskonaut's library, without a terminal: the folder tree and its sizes, the scan that fills
 it (`dua-core`), the treemap layout of a folder's entries and the board that selects among

@@ -14,8 +14,8 @@ use std::path::PathBuf;
 use std::sync::mpsc::{Receiver, RecvTimeoutError};
 use std::time::Duration;
 
-use libdiskonaut::clock::Clock;
-use libdiskonaut::disk::Disk;
+use diskonaut_core::clock::Clock;
+use diskonaut_core::disk::Disk;
 
 use crate::screens::explorer::ExplorerScreen;
 use input::Input;

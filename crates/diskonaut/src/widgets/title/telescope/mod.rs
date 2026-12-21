@@ -7,7 +7,7 @@ use ::ratatui::style::Style;
 
 use ::std::cmp::max;
 
-use libdiskonaut::format::truncate_middle;
+use diskonaut_core::format::truncate_middle;
 
 use diskonaut_tui_ui::atoms::text::width;
 use diskonaut_tui_ui::tokens::theme;

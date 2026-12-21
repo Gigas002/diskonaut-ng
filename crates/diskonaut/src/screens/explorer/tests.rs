@@ -2,9 +2,9 @@ use std::ffi::{OsStr, OsString};
 use std::fs;
 use std::time::Duration;
 
-use libdiskonaut::FileToDelete;
-use libdiskonaut::disk::{Disk, RealDisk};
-use libdiskonaut::tiles::FileType;
+use diskonaut_core::FileToDelete;
+use diskonaut_core::disk::{Disk, RealDisk};
+use diskonaut_core::tiles::FileType;
 use ratatui::crossterm::event::{Event, KeyCode, KeyEvent, KeyModifiers};
 use ratatui::layout::Rect;
 

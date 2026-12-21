@@ -2,9 +2,9 @@
 
 The diskonaut binary: the command line, the config file, and the terminal explorer that
 draws the scan as a treemap and deletes what the user picks. Scanning, the tree and the
-treemap's layout are `libdiskonaut`'s; the look is `diskonaut-tui-ui`'s.
+treemap's layout are `diskonaut-core`'s; the look is `diskonaut-tui-ui`'s.
 
-May depend on: `libdiskonaut`, `diskonaut-tui-ui`; restricted libraries: `clap`,
+May depend on: `diskonaut-core`, `diskonaut-tui-ui`; restricted libraries: `clap`,
 `ratatui`, `toml` ([docs/CRATES.md](../../docs/CRATES.md)).
 
 | Module | What |

@@ -2,12 +2,12 @@
 //! and deleting refused while scanning. Each is the design system's dialog with its lines
 //! fitted to the dialog's width on a screen of `screen`.
 
+use diskonaut_core::FileToDelete;
+use diskonaut_core::format::{truncate_end, truncate_middle};
+use diskonaut_core::tiles::FileType;
 use diskonaut_tui_ui::atoms::text::width;
 use diskonaut_tui_ui::molecules::dialog::{self, Dialog, Line};
 use diskonaut_tui_ui::tokens::theme;
-use libdiskonaut::FileToDelete;
-use libdiskonaut::format::{truncate_end, truncate_middle};
-use libdiskonaut::tiles::FileType;
 use ratatui::layout::Rect;
 
 use crate::widgets::hints::KeyHints;

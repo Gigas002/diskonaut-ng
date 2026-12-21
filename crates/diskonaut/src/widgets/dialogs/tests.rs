@@ -1,8 +1,8 @@
 use std::ffi::OsString;
 use std::path::PathBuf;
 
-use libdiskonaut::FileToDelete;
-use libdiskonaut::tiles::FileType;
+use diskonaut_core::FileToDelete;
+use diskonaut_core::tiles::FileType;
 use ratatui::layout::Rect;
 
 use super::{confirm_quit, delete, error, scanning_warning};

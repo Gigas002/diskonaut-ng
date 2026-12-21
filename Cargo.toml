@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/libdiskonaut", "crates/diskonaut-tui-ui", "crates/diskonaut"]
+members = ["crates/diskonaut-core", "crates/diskonaut-tui-ui", "crates/diskonaut"]
 resolver = "3"
 
 [workspace.package]
@@ -13,7 +13,7 @@ version = "0.14.1"
 clap = { version = "4", features = ["derive"] }
 dua-core = "7"
 diskonaut-tui-ui = { path = "crates/diskonaut-tui-ui" }
-libdiskonaut = { path = "crates/libdiskonaut" }
+diskonaut-core = { path = "crates/diskonaut-core" }
 rustix = { version = "1", default-features = false, features = ["process"] }
 serde = { version = "1", features = ["derive"] }
 thiserror = "2"

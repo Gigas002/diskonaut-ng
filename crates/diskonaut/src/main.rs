@@ -16,8 +16,8 @@ use ::std::path::PathBuf;
 use ::std::process;
 use clap::Parser;
 use cli::Opt;
+use diskonaut_core::ScanOptions;
 use error::Error;
-use libdiskonaut::ScanOptions;
 
 use config::DiskonautConfig;
 

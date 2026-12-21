@@ -10,7 +10,7 @@ onto this repository.
 
 | Crate | Layer | Owns |
 | ----- | ----- | ---- |
-| `libdiskonaut` | Domain and use cases | The disk-usage model, scanning, the treemap layout (tiles), formatting, the `Clock` and `Disk` ports; headless |
+| `diskonaut-core` | Domain and use cases | The disk-usage model, scanning, the treemap layout (tiles), formatting, the `Clock` and `Disk` ports; headless |
 | `diskonaut-tui-ui` | Design system | The terminal's look: `tokens/` (the theme), `atoms/`, `molecules/`, from plain values |
 | `diskonaut` | Frontend | The binary: cli, config, the loop, input, screens (state, view model, view) and widgets |
 

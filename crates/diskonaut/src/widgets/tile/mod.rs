@@ -3,8 +3,8 @@
 
 use diskonaut_tui_ui::molecules::grid::{Cell, Kind};
 
-use libdiskonaut::format::{DisplaySize, DisplaySizeRounded, truncate_middle};
-use libdiskonaut::tiles::{FileType, Tile};
+use diskonaut_core::format::{DisplaySize, DisplaySizeRounded, truncate_middle};
+use diskonaut_core::tiles::{FileType, Tile};
 
 fn tile_first_line(tile: &Tile) -> String {
     let max_text_length = tile.width.saturating_sub(2);

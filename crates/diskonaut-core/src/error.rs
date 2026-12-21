@@ -1,6 +1,6 @@
 use thiserror::Error;
 
-/// Errors from scan, model, and OS helpers in `libdiskonaut`.
+/// Errors from scan, model, and OS helpers in `diskonaut-core`.
 #[derive(Debug, Error)]
 pub enum DiskonautError {
     #[error(transparent)]

@@ -9,9 +9,9 @@ use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
-use libdiskonaut::clock::ManualClock;
-use libdiskonaut::disk::Disk;
-use libdiskonaut::{ScanItem, ScanOptions, scan_folder};
+use diskonaut_core::clock::ManualClock;
+use diskonaut_core::disk::Disk;
+use diskonaut_core::{ScanItem, ScanOptions, scan_folder};
 use ratatui::Terminal;
 use ratatui::backend::TestBackend;
 use ratatui::crossterm::event::{Event, KeyCode, KeyEvent, KeyModifiers};

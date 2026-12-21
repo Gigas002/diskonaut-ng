@@ -32,21 +32,21 @@ jobs:
         run: cargo test --workspace --all-features --verbose
       - name: Run tests (--no-default-features)
         run: cargo test --workspace --no-default-features --verbose
-      - name: Generate coverage report (libdiskonaut)
+      - name: Generate coverage report (diskonaut-core)
         run: |
-          cargo llvm-cov --all-features -p libdiskonaut --lcov --output-path lcov-libdiskonaut.info
+          cargo llvm-cov --all-features -p diskonaut-core --lcov --output-path lcov-diskonaut-core.info
       - name: Generate coverage report (diskonaut-tui-ui)
         run: |
           cargo llvm-cov --all-features -p diskonaut-tui-ui --lcov --output-path lcov-diskonaut-tui-ui.info
       - name: Generate coverage report (diskonaut)
         run: |
           cargo llvm-cov --all-features -p diskonaut --lcov --output-path lcov-diskonaut.info
-      - name: Upload libdiskonaut coverage to Codecov
+      - name: Upload diskonaut-core coverage to Codecov
         uses: codecov/codecov-action@v7
         with:
-          files: ./lcov-libdiskonaut.info
-          flags: libdiskonaut
-          name: libdiskonaut
+          files: ./lcov-diskonaut-core.info
+          flags: diskonaut-core
+          name: diskonaut-core
           fail_ci_if_error: false
           verbose: true
         env:

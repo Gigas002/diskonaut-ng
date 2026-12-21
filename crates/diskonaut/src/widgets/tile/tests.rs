@@ -1,7 +1,7 @@
 use std::ffi::OsString;
 
+use diskonaut_core::tiles::{FileType, Tile};
 use diskonaut_tui_ui::molecules::grid::Kind;
-use libdiskonaut::tiles::{FileType, Tile};
 
 use super::cell;
 

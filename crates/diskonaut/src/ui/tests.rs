@@ -3,8 +3,8 @@ use std::io;
 use std::sync::mpsc;
 use std::time::Duration;
 
-use libdiskonaut::clock::{Clock, ManualClock};
-use libdiskonaut::disk::{Disk, RealDisk};
+use diskonaut_core::clock::{Clock, ManualClock};
+use diskonaut_core::disk::{Disk, RealDisk};
 use ratatui::crossterm::event::KeyCode;
 
 use super::{Channel, Inbox, Msg, Ports, TICK, run};

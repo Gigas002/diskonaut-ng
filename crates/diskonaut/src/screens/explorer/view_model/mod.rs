@@ -5,9 +5,9 @@
 
 use std::path::PathBuf;
 
+use diskonaut_core::tiles::Tile;
 use diskonaut_tui_ui::molecules::dialog::Dialog;
 use diskonaut_tui_ui::molecules::grid::Cell;
-use libdiskonaut::tiles::Tile;
 use ratatui::layout::Rect;
 
 use super::{ExplorerScreen, Mode};

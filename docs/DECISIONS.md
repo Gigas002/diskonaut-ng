@@ -178,3 +178,11 @@ Claude Code needs, and Claude Code's editing tools refuse to write through it).
 template; they were at the repository root. **Why**: the user asked for it: the root keeps
 the workspace, docs and scripts apart from the crates, and the layout matches the
 template's other projects. **Alternatives**: the crates at the root (the old layout).
+
+## 2026-12-21 `libdiskonaut` is `diskonaut-core`
+
+**Decision**: the domain crate is `diskonaut-core` (folder `crates/diskonaut-core`, Rust
+path `diskonaut_core`), the template's name for it, instead of `libdiskonaut`. **Why**:
+the user chose the template's names for this project. crates.io keeps `libdiskonaut` at
+its last version; `diskonaut-core` is a new name there. **Alternatives**: keep
+`libdiskonaut` (no rename for dependents, but unlike the template).

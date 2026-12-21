@@ -16,7 +16,7 @@ default = []
 [dependencies]
 clap = { workspace = true }
 diskonaut-tui-ui = { workspace = true }
-libdiskonaut = { workspace = true }
+diskonaut-core = { workspace = true }
 serde = { workspace = true }
 thiserror = { workspace = true }
 toml = { workspace = true }

@@ -7,12 +7,12 @@ use ::ratatui::style::Style;
 use ::ratatui::widgets::Widget;
 use ::std::path::{Path, PathBuf};
 
-use libdiskonaut::format::{DisplaySize, truncate_middle};
+use diskonaut_core::format::{DisplaySize, truncate_middle};
 
 use crate::widgets::hints::KeyHints;
+use diskonaut_core::tiles::{FileType, Tile};
 use diskonaut_tui_ui::atoms::text::width;
 use diskonaut_tui_ui::tokens::theme;
-use libdiskonaut::tiles::{FileType, Tile};
 
 fn render_currently_selected(buf: &mut Buffer, currently_selected: &Tile, max_len: u16, y: u16) {
     let file_name = currently_selected.name.to_string_lossy();

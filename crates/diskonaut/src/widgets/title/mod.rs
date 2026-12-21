@@ -7,8 +7,8 @@ use ::ratatui::layout::Rect;
 use ::ratatui::widgets::Widget;
 use ::std::path::PathBuf;
 
+use diskonaut_core::format::DisplaySize;
 use diskonaut_tui_ui::tokens::theme;
-use libdiskonaut::format::DisplaySize;
 
 pub mod telescope;
 
